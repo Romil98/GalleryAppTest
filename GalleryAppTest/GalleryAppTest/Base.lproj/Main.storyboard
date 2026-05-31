@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="N1a-cE-hZg">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="nav-scene-id">
+            <objects>
+                <navigationController id="N1a-cE-hZg" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="nav-bar-id">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="root-segue-id"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nav-first-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-800" y="100"/>
+        </scene>
+        <!--Login View Controller-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="LoginViewController" customModule="GalleryAppTest" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="login-stack-id">
+                                <rect key="frame" x="40" y="380" width="313" height="92"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="login-btn-id">
+                                        <rect key="frame" x="0.0" y="0.0" width="313" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="btn-h-id"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Sign In with Google">
+                                            <color key="baseBackgroundColor" red="0.25882352941176467" green="0.52156862745098043" blue="0.95686274509803915" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="googleSignInButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="login-action-id"/>
+                                        </connections>
+                                    </button>
+                                    <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="login-ai-id">
+                                        <rect key="frame" x="0.0" y="64" width="313" height="28"/>
+                                    </activityIndicatorView>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="login-stack-id" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="center-x-id"/>
+                            <constraint firstItem="login-stack-id" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="center-y-id"/>
+                            <constraint firstItem="login-stack-id" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="40" id="lead-id"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="login-stack-id" secondAttribute="trailing" constant="40" id="trail-id"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Login" id="login-title-id"/>
+                    <connections>
+                        <outlet property="activityIndicator" destination="login-ai-id" id="ai-conn-id"/>
+                        <outlet property="googleSignInButton" destination="login-btn-id" id="google-btn-conn-id"/>
+                        <segue destination="gallery-vc-id" kind="show" identifier="showGallery" id="segue-gallery-id"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="130" y="100"/>
+        </scene>
+        <!--Gallery View Controller-->
+        <scene sceneID="gallery-scene-id">
+            <objects>
+                <viewController storyboardIdentifier="GalleryViewController" id="gallery-vc-id" customClass="GalleryViewController" customModule="GalleryAppTest" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="gallery-view-id">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="coll-view-id">
+                                <rect key="frame" x="0.0" y="103" width="393" height="715"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="flow-layout-id">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="WallpaperCell" id="wp-cell-id" customClass="WallpaperCell" customModule="GalleryAppTest" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="0.0" width="180" height="220"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="wp-content-id">
+                                            <rect key="frame" x="0.0" y="0.0" width="180" height="220"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="wp-img-id">
+                                                    <rect key="frame" x="0.0" y="0.0" width="180" height="180"/>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Author" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wp-lbl-id">
+                                                    <rect key="frame" x="8" y="188" width="164" height="24"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="24" id="wp-lbl-h"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="wp-img-id" firstAttribute="top" secondItem="wp-content-id" secondAttribute="top" id="img-t"/>
+                                                <constraint firstItem="wp-img-id" firstAttribute="leading" secondItem="wp-content-id" secondAttribute="leading" id="img-l"/>
+                                                <constraint firstAttribute="trailing" secondItem="wp-img-id" secondAttribute="trailing" id="img-r"/>
+                                                <constraint firstItem="wp-lbl-id" firstAttribute="top" secondItem="wp-img-id" secondAttribute="bottom" constant="8" id="lbl-t"/>
+                                                <constraint firstItem="wp-lbl-id" firstAttribute="leading" secondItem="wp-content-id" secondAttribute="leading" constant="8" id="lbl-l"/>
+                                                <constraint firstAttribute="trailing" secondItem="wp-lbl-id" secondAttribute="trailing" constant="8" id="lbl-r"/>
+                                                <constraint firstAttribute="bottom" secondItem="wp-lbl-id" secondAttribute="bottom" constant="8" id="lbl-b"/>
+                                            </constraints>
+                                        </collectionViewCellContentView>
+                                        <size key="customSize" width="180" height="220"/>
+                                        <connections>
+                                            <outlet property="authorLabel" destination="wp-lbl-id" id="wp-lbl-conn"/>
+                                            <outlet property="imageView" destination="wp-img-id" id="wp-img-conn"/>
+                                        </connections>
+                                    </collectionViewCell>
+                                </cells>
+                            </collectionView>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="gallery-ai-id">
+                                <rect key="frame" x="186.66666666666666" y="416" width="20" height="20"/>
+                            </activityIndicatorView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="state-overlay-id" customClass="GalleryStateOverlayView" customModule="GalleryAppTest" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="state-stack-id">
+                                        <rect key="frame" x="40" y="324" width="313" height="204"/>
+                                        <subviews>
+                                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="state-ai-id">
+                                                <rect key="frame" x="138" y="0.0" width="37" height="37"/>
+                                                <color key="color" systemColor="systemBlueColor"/>
+                                            </activityIndicatorView>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="photo" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="state-icon-id">
+                                                <rect key="frame" x="132.66666666666666" y="54.666666666666686" width="48" height="45"/>
+                                                <color key="tintColor" systemColor="secondaryLabelColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="48" id="state-icon-w-id"/>
+                                                    <constraint firstAttribute="height" constant="48" id="state-icon-h-id"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="state-title-id">
+                                                <rect key="frame" x="136.33333333333334" y="117" width="40.333333333333343" height="24"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Message" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="state-msg-id">
+                                                <rect key="frame" x="127.33333333333334" y="157" width="58.333333333333343" height="17"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="state-action-id">
+                                                <rect key="frame" x="123" y="190" width="67" height="14"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="filled" title="Action"/>
+                                                <connections>
+                                                    <action selector="actionButtonTapped:" destination="state-overlay-id" eventType="touchUpInside" id="state-action-action-conn"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstItem="state-stack-id" firstAttribute="centerY" secondItem="state-overlay-id" secondAttribute="centerY" id="state-stack-cy-id"/>
+                                    <constraint firstItem="state-stack-id" firstAttribute="centerX" secondItem="state-overlay-id" secondAttribute="centerX" id="state-stack-cx-id"/>
+                                    <constraint firstItem="state-stack-id" firstAttribute="leading" secondItem="state-overlay-id" secondAttribute="leading" constant="40" id="state-stack-lead-id"/>
+                                    <constraint firstAttribute="trailing" secondItem="state-stack-id" secondAttribute="trailing" constant="40" id="state-stack-trail-id"/>
+                                </constraints>
+                                <connections>
+                                    <outlet property="actionButton" destination="state-action-id" id="state-action-conn"/>
+                                    <outlet property="activityIndicator" destination="state-ai-id" id="state-ai-conn"/>
+                                    <outlet property="iconImageView" destination="state-icon-id" id="state-icon-conn"/>
+                                    <outlet property="messageLabel" destination="state-msg-id" id="state-msg-conn"/>
+                                    <outlet property="stackView" destination="state-stack-id" id="state-stack-conn"/>
+                                    <outlet property="titleLabel" destination="state-title-id" id="state-title-conn"/>
+                                </connections>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="gallery-safe-area-id"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="coll-view-id" firstAttribute="leading" secondItem="gallery-safe-area-id" secondAttribute="leading" id="coll-l-id"/>
+                            <constraint firstItem="gallery-safe-area-id" firstAttribute="trailing" secondItem="coll-view-id" secondAttribute="trailing" id="coll-t-id"/>
+                            <constraint firstItem="coll-view-id" firstAttribute="top" secondItem="gallery-safe-area-id" secondAttribute="top" id="coll-top-id"/>
+                            <constraint firstItem="gallery-safe-area-id" firstAttribute="bottom" secondItem="coll-view-id" secondAttribute="bottom" id="coll-b-id"/>
+                            <constraint firstItem="gallery-ai-id" firstAttribute="centerX" secondItem="gallery-view-id" secondAttribute="centerX" id="gallery-ai-cx-id"/>
+                            <constraint firstItem="gallery-ai-id" firstAttribute="centerY" secondItem="gallery-view-id" secondAttribute="centerY" id="gallery-ai-cy-id"/>
+                            <constraint firstItem="state-overlay-id" firstAttribute="leading" secondItem="gallery-view-id" secondAttribute="leading" id="state-overlay-l-id"/>
+                            <constraint firstItem="state-overlay-id" firstAttribute="trailing" secondItem="gallery-view-id" secondAttribute="trailing" id="state-overlay-r-id"/>
+                            <constraint firstItem="state-overlay-id" firstAttribute="top" secondItem="gallery-view-id" secondAttribute="top" id="state-overlay-t-id"/>
+                            <constraint firstItem="state-overlay-id" firstAttribute="bottom" secondItem="gallery-view-id" secondAttribute="bottom" id="state-overlay-b-id"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Gallery" id="gallery-title-id">
+                        <barButtonItem key="rightBarButtonItem" title="Profile" id="profile-bar-btn-id">
+                            <connections>
+                                <action selector="profileButtonTapped:" destination="gallery-vc-id" id="profile-btn-action-id"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="activityIndicator" destination="gallery-ai-id" id="gallery-ai-conn-id"/>
+                        <outlet property="collectionView" destination="coll-view-id" id="coll-view-conn-id"/>
+                        <outlet property="stateOverlayView" destination="state-overlay-id" id="state-overlay-conn-id"/>
+                        <segue destination="profile-vc-id" kind="show" identifier="showProfile" id="segue-profile-id"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="gallery-first-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="900" y="100"/>
+        </scene>
+        <!--Profile View Controller-->
+        <scene sceneID="profile-scene-id">
+            <objects>
+                <viewController storyboardIdentifier="ProfileViewController" id="profile-vc-id" customClass="ProfileViewController" customModule="GalleryAppTest" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="profile-view-id">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="profile-stack-id">
+                                <rect key="frame" x="40" y="303.66666666666669" width="313" height="245.33333333333331"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="profile-img-id">
+                                        <rect key="frame" x="96.666666666666686" y="0.0" width="120" height="120"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="120" id="img-h-id"/>
+                                            <constraint firstAttribute="width" constant="120" id="img-w-id"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Username" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="user-lbl-id">
+                                        <rect key="frame" x="0.0" y="140" width="313" height="20.333333333333332"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Email" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="email-lbl-id">
+                                        <rect key="frame" x="0.0" y="180.33333333333331" width="313" height="20.333333333333332"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="logout-btn-id">
+                                        <rect key="frame" x="56.666666666666686" y="201.33333333333331" width="200" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="logout-btn-h-id"/>
+                                            <constraint firstAttribute="width" constant="200" id="logout-btn-w-id"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Logout">
+                                            <color key="baseBackgroundColor" systemColor="systemRedColor"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="logoutButtonTapped:" destination="profile-vc-id" eventType="touchUpInside" id="logout-btn-action-id"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="profile-safe-area-id"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="profile-stack-id" firstAttribute="centerX" secondItem="profile-view-id" secondAttribute="centerX" id="profile-cx-id"/>
+                            <constraint firstItem="profile-stack-id" firstAttribute="centerY" secondItem="profile-view-id" secondAttribute="centerY" id="profile-cy-id"/>
+                            <constraint firstItem="profile-stack-id" firstAttribute="leading" secondItem="profile-safe-area-id" secondAttribute="leading" constant="40" id="profile-lead-id"/>
+                            <constraint firstItem="profile-safe-area-id" firstAttribute="trailing" secondItem="profile-stack-id" secondAttribute="trailing" constant="40" id="profile-trail-id"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Profile" id="profile-title-id"/>
+                    <connections>
+                        <outlet property="emailLabel" destination="email-lbl-id" id="email-conn-id"/>
+                        <outlet property="logoutButton" destination="logout-btn-id" id="logout-conn-id"/>
+                        <outlet property="profileImageView" destination="profile-img-id" id="profile-img-conn"/>
+                        <outlet property="usernameLabel" destination="user-lbl-id" id="username-conn-id"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="profile-first-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1650" y="100"/>
+        </scene>
+        <!--Image Preview View Controller-->
+        <scene sceneID="preview-scene-id">
+            <objects>
+                <viewController storyboardIdentifier="ImagePreviewViewController" id="preview-vc-id" customClass="ImagePreviewViewController" customModule="GalleryAppTest" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="preview-view-id">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" minimumZoomScale="1" maximumZoomScale="4" translatesAutoresizingMaskIntoConstraints="NO" id="preview-sv-id">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="preview-img-id">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                    </imageView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="preview-img-id" firstAttribute="top" secondItem="preview-sv-id" secondAttribute="top" id="sv-img-top"/>
+                                    <constraint firstItem="preview-img-id" firstAttribute="bottom" secondItem="preview-sv-id" secondAttribute="bottom" id="sv-img-bottom"/>
+                                    <constraint firstItem="preview-img-id" firstAttribute="leading" secondItem="preview-sv-id" secondAttribute="leading" id="sv-img-lead"/>
+                                    <constraint firstItem="preview-img-id" firstAttribute="trailing" secondItem="preview-sv-id" secondAttribute="trailing" id="sv-img-trail"/>
+                                    <constraint firstItem="preview-img-id" firstAttribute="width" secondItem="preview-sv-id" secondAttribute="width" id="sv-img-w"/>
+                                    <constraint firstItem="preview-img-id" firstAttribute="height" secondItem="preview-sv-id" secondAttribute="height" id="sv-img-h"/>
+                                </constraints>
+                            </scrollView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="preview-close-id">
+                                <rect key="frame" x="329" y="75" width="44" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="44" id="close-w"/>
+                                    <constraint firstAttribute="height" constant="44" id="close-h"/>
+                                </constraints>
+                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" image="xmark.circle.fill" catalog="system">
+                                    <preferredSymbolConfiguration key="preferredSymbolConfigurationDeviceWidth" configurationType="font" weight="semibold">
+                                        <fontDescription key="font" type="system" pointSize="28"/>
+                                    </preferredSymbolConfiguration>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="closeButtonTapped:" destination="preview-vc-id" eventType="touchUpInside" id="close-action-conn"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="by Author" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="preview-author-id">
+                                <rect key="frame" x="20" y="744" width="353" height="24"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="24" id="author-h"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="preview-ai-id">
+                                <rect key="frame" x="178" y="407.66666666666669" width="37" height="37"/>
+                                <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </activityIndicatorView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="preview-safe-area-id"/>
+                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="preview-sv-id" firstAttribute="top" secondItem="preview-view-id" secondAttribute="top" id="sv-top"/>
+                            <constraint firstItem="preview-sv-id" firstAttribute="bottom" secondItem="preview-view-id" secondAttribute="bottom" id="sv-bottom"/>
+                            <constraint firstItem="preview-sv-id" firstAttribute="leading" secondItem="preview-view-id" secondAttribute="leading" id="sv-lead"/>
+                            <constraint firstItem="preview-sv-id" firstAttribute="trailing" secondItem="preview-view-id" secondAttribute="trailing" id="sv-trail"/>
+                            <constraint firstItem="preview-safe-area-id" firstAttribute="trailing" secondItem="preview-close-id" secondAttribute="trailing" constant="20" id="close-trail"/>
+                            <constraint firstItem="preview-close-id" firstAttribute="top" secondItem="preview-safe-area-id" secondAttribute="top" constant="16" id="close-top"/>
+                            <constraint firstItem="preview-safe-area-id" firstAttribute="bottom" secondItem="preview-author-id" secondAttribute="bottom" constant="50" id="author-bottom"/>
+                            <constraint firstItem="preview-author-id" firstAttribute="leading" secondItem="preview-safe-area-id" secondAttribute="leading" constant="20" id="author-lead"/>
+                            <constraint firstItem="preview-safe-area-id" firstAttribute="trailing" secondItem="preview-author-id" secondAttribute="trailing" constant="20" id="author-trail"/>
+                            <constraint firstItem="preview-ai-id" firstAttribute="centerX" secondItem="preview-view-id" secondAttribute="centerX" id="ai-cx"/>
+                            <constraint firstItem="preview-ai-id" firstAttribute="centerY" secondItem="preview-view-id" secondAttribute="centerY" id="ai-cy"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="activityIndicator" destination="preview-ai-id" id="preview-ai-conn"/>
+                        <outlet property="authorLabel" destination="preview-author-id" id="preview-author-conn"/>
+                        <outlet property="closeButton" destination="preview-close-id" id="preview-close-conn"/>
+                        <outlet property="imageView" destination="preview-img-id" id="preview-img-conn"/>
+                        <outlet property="scrollView" destination="preview-sv-id" id="preview-sv-conn"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="preview-first-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2400" y="100"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="photo" catalog="system" width="128" height="93"/>
+        <image name="xmark.circle.fill" catalog="system" width="128" height="123"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBlueColor">
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

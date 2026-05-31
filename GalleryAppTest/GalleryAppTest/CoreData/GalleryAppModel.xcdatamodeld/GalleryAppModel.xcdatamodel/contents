@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model userVersionValue="1" type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedVersion="1">
+    <entity name="CachedWallpaper" syncable="YES">
+        <attribute name="id" optional="NO" attributeType="String"/>
+        <attribute name="author" optional="YES" attributeType="String"/>
+        <attribute name="width" optional="YES" attributeType="Integer 64" defaultValueString="0"/>
+        <attribute name="height" optional="YES" attributeType="Integer 64" defaultValueString="0"/>
+        <attribute name="url" optional="YES" attributeType="String"/>
+        <attribute name="downloadUrl" optional="YES" attributeType="String"/>
+        <attribute name="localFilePath" optional="YES" attributeType="String"/>
+        <uniquenessConstraints>
+            <constraint>
+                <uniquenessConstraint attribute="id"/>
+            </constraint>
+        </uniquenessConstraints>
+    </entity>
+</model>
